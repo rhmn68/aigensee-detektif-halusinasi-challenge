@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, X } from 'lucide-react';
+import { requestCloseSimulation } from './utils/embed';
 import { useGameState } from './hooks/useGameState';
 import { SplashPage } from './pages/splash/SplashPage';
 import { ArenaPage } from './pages/arena/ArenaPage';
@@ -95,20 +96,36 @@ export default function App() {
       <PortraitWarning />
 
       {/* Global Top-Right Audio Mute/Unmute Toggle (aligned with Top-Left Logo) */}
-      <button
-        id="btn-audio-toggle"
-        type="button"
-        onClick={handleToggleSound}
-        className="absolute top-3 right-3 sm:top-5 sm:right-5 md:top-6 md:right-6 2xl:top-10 2xl:right-10 z-50 p-2 sm:p-2.5 2xl:p-4 bg-[#041a32]/90 hover:bg-[#062444] backdrop-blur-md border-2 border-[#1f568d]/60 hover:border-[#f0c400]/70 rounded-xl 2xl:rounded-2xl text-[#8fabc6] hover:text-[#f0c400] transition-all cursor-pointer shadow-none hover:scale-105 active:scale-95 flex items-center justify-center select-none"
-        title={isMutedState ? "Nyalakan Suara (Unmute)" : "Matikan Suara (Mute)"}
-        aria-label={isMutedState ? "Nyalakan Suara" : "Matikan Suara"}
-      >
-        {isMutedState ? (
-          <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-8 2xl:h-8 text-rose-400" />
-        ) : (
-          <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-8 2xl:h-8 text-[#f0c400]" />
+      <div id="top-right-controls" className="absolute top-3 right-3 sm:top-5 sm:right-5 md:top-6 md:right-6 2xl:top-10 2xl:right-10 z-50 flex items-center gap-2 sm:gap-3 2xl:gap-4">
+        <button
+          id="btn-audio-toggle"
+          type="button"
+          onClick={handleToggleSound}
+          className="p-2 sm:p-2.5 2xl:p-4 bg-[#041a32]/90 hover:bg-[#062444] backdrop-blur-md border-2 border-[#1f568d]/60 hover:border-[#f0c400]/70 rounded-xl 2xl:rounded-2xl text-[#8fabc6] hover:text-[#f0c400] transition-all cursor-pointer shadow-none hover:scale-105 active:scale-95 flex items-center justify-center select-none"
+          title={isMutedState ? "Nyalakan Suara (Unmute)" : "Matikan Suara (Mute)"}
+          aria-label={isMutedState ? "Nyalakan Suara" : "Matikan Suara"}
+        >
+          {isMutedState ? (
+            <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-8 2xl:h-8 text-rose-400" />
+          ) : (
+            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-8 2xl:h-8 text-[#f0c400]" />
+          )}
+        </button>
+
+        {/* Tombol tutup simulasi (menutup modal aplikasi host saat di-embed) */}
+        {pageView === 'splash' && (
+          <button
+            id="btn-close-simulation"
+            type="button"
+            onClick={() => void requestCloseSimulation()}
+            className="p-2 sm:p-2.5 2xl:p-4 bg-[#041a32]/90 hover:bg-[#062444] backdrop-blur-md border-2 border-[#1f568d]/60 hover:border-[#f0c400]/70 rounded-xl 2xl:rounded-2xl text-[#8fabc6] hover:text-[#f0c400] transition-all cursor-pointer shadow-none hover:scale-105 active:scale-95 flex items-center justify-center select-none"
+            title="Tutup Simulasi"
+            aria-label="Tutup Simulasi"
+          >
+            <X className="w-4 h-4 sm:w-5 sm:h-5 2xl:w-8 2xl:h-8" />
+          </button>
         )}
-      </button>
+      </div>
 
       {/* Mode Layar Penuh Modal */}
       {showFullscreenPrompt && (

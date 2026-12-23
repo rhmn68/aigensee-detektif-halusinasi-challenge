@@ -82,3 +82,23 @@ Setelah dijalankan, buka alamat server yang tertera di terminal (biasanya `http:
 npm run build
 ```
 Aset terkompilasi yang dioptimasi akan tersimpan di dalam folder `dist/`.
+
+## Embed di Aplikasi Buku
+
+Simulasi bisa dimuat lewat `<iframe>` di dalam modal/dialog aplikasi host. Tombol **X** di pojok kanan atas halaman utama mengirim pesan ke window parent:
+
+```js
+{ type: 'close', source: 'detektif-halusinasi-challenge' }
+```
+
+Host cukup mendengarkan pesan tersebut lalu menutup modal-nya:
+
+```js
+window.addEventListener('message', (event) => {
+  if (event.data?.type === 'close') {
+    closeSimulationModal(); // fungsi penutup modal milik host
+  }
+});
+```
+
+Jika simulasi dibuka langsung (bukan iframe), tombol X mencoba `window.close()`, yang hanya berhasil bila tab dibuka lewat `window.open`.
